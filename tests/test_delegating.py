@@ -227,3 +227,27 @@ def test_files_permission_policy_delegates_to_model(
     files_service = getattr(rdm_records_service, files_attr)
 
     assert files_service.check_permission(identity_simple, "model_a_specific_action", record=modela_draft._record)
+
+
+def test_secret_link_call_delegates_to_model(
+    db, rdm_records_service, identity_simple, modela_draft, monkeypatch, search_clear
+):
+    create_secret_link = MagicMock(return_value="modela result")
+    monkeypatch.setattr(modela_service.access, "create_secret_link", create_secret_link)
+
+    result = rdm_records_service.access.create_secret_link(identity_simple, modela_draft.id, {"permission": "view"})
+
+    assert result == "modela result"
+    create_secret_link.assert_called_once_with(identity_simple, modela_draft.id, {"permission": "view"})
+
+
+def test_grant_call_delegates_to_model(
+    db, rdm_records_service, identity_simple, modela_draft, monkeypatch, search_clear
+):
+    bulk_create_grants = MagicMock(return_value="modela result")
+    monkeypatch.setattr(modela_service.access, "bulk_create_grants", bulk_create_grants)
+
+    result = rdm_records_service.access.bulk_create_grants(identity_simple, modela_draft.id, {"grants": []})
+
+    assert result == "modela result"
+    bulk_create_grants.assert_called_once_with(identity_simple, modela_draft.id, {"grants": []})
