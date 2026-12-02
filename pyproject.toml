@@ -92,8 +92,3 @@ build-backend = "hatchling.build"
 [dependency-groups]
 # local-only: makes transitive oarepo-theme direct so its uv source applies
 dev = ["oarepo-theme"]
-
-[tool.uv.sources]
-oarepo-ui = { path = "../oarepo-ui", editable = true }
-oarepo-model = { path = "../oarepo-model", editable = true }
-oarepo-theme = { path = "../oarepo-theme", editable = true }
