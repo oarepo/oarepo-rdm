@@ -2,47 +2,47 @@
 msgid ""
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/config.py:19
+#: /home/work/code/oarepo-rdm/oarepo_rdm/config.py:17
 msgid "OAI ID"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/config.py:27
+#: /home/work/code/oarepo-rdm/oarepo_rdm/config.py:25
 msgid "OAI"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:54
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:51
 msgid "JSON-LD (schema.org)"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:60
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:58
 msgid "CSV (full)"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:66
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:64
 msgid "CSV (simple)"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:86
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:84
 msgid "MARCXML"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:95
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:94
 msgid "CSL JSON"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:101
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:100
 msgid "GeoJSON"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:107
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:106
 msgid "DataCite XML"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:116
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:122
 msgid "Data Package"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:122
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:128
 msgid "Dublin Core XML"
 msgstr ""
 
@@ -50,15 +50,15 @@ msgstr ""
 msgid "Citation"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:137
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:138
 msgid "BibTeX"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:143
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:145
 msgid "DCAT XML"
 msgstr ""
 
-#: /Users/dusanstojanovic/Projects/oarepo-rdm/oarepo_rdm/templates/semantic-ui/oarepo_rdm/record_detail_iframe.html:4
+#: /home/work/code/oarepo-rdm/oarepo_rdm/templates/semantic-ui/oarepo_rdm/record_detail_iframe.html:8
 msgid "Record preview"
 msgstr ""
 
@@ -78,4 +78,35 @@ msgid "Funding"
 msgstr ""
 
 msgid "General information"
+msgstr ""
+
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:116
+msgid "DataCite JSON"
+msgstr ""
+
+#: /home/work/code/oarepo-rdm/oarepo_rdm/model/presets/rdm/resources/records/exports.py:153
+msgid "Bibliography"
+msgstr ""
+
+#: /home/work/code/oarepo-rdm/oarepo_rdm/templates/semantic-ui/oarepo_rdm/new_upload_page.html:6
+msgid "New upload"
+msgstr ""
+
+#: /home/work/code/oarepo-rdm/oarepo_rdm/templates/semantic-ui/oarepo_rdm/new_upload_page.html:12
+msgid "Select record type"
+msgstr ""
+
+#: /home/work/code/oarepo-rdm/oarepo_rdm/templates/semantic-ui/oarepo_rdm/new_upload_page.html:13
+msgid "Choose the type of record you want to create."
+msgstr ""
+
+#: /home/work/code/oarepo-rdm/oarepo_rdm/templates/semantic-ui/oarepo_rdm/new_upload_page.html:31
+msgid "No record types available"
+msgstr ""
+
+#: /home/work/code/oarepo-rdm/oarepo_rdm/templates/semantic-ui/oarepo_rdm/new_upload_page.html:32
+#, python-format
+msgid ""
+"You don't have any models created. Please refer to <a href=\"%(url)s\">the "
+"documentation</a> for instructions."
 msgstr ""
