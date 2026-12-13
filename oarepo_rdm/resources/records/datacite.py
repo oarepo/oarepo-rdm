@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 CESNET z.s.p.o
 # SPDX-License-Identifier: MIT
 
-"""DataCite serializers tolerating rights without a title in the default locale."""
+"""DataCite serializers tolerating rights with an empty title."""
 
 from __future__ import annotations
 
@@ -20,30 +20,27 @@ if TYPE_CHECKING:
 
 
 class DataCite43Schema(RDMDataCite43Schema):
-    """DataCite 4.3 schema falling back to any language of a rights title.
+    """DataCite 4.3 schema tolerating rights with an empty title.
 
-    Note: this is a temporary patch. The real patch should go to the invenio-rdm-records
+    Upstream falls back to any title language, but crashes (``IndexError``) when the
+    title is empty, which happens e.g. with records harvested via OAI-PMH.
     """
 
     def get_rights(self, obj: Mapping[str, Any]) -> list[Mapping[str, Any]] | None:
-        """Get rights, using any available title language.
+        """Get rights, omitting the rights text where the title is empty."""
+        rights = obj.get("metadata", {}).get("rights") or []
+        if all(right.get("title") for right in rights):
+            return super().get_rights(obj)
 
-        Upstream takes only the title in BABEL_DEFAULT_LOCALE; a license titled in another
-        language only (e.g. a custom license with just ``en`` on a ``cs`` deployment)
-        becomes ``rights: None`` and crashes the DataCite XML builder.
-        """
-        result = super().get_rights(obj)
+        # placeholder title, so that upstream still emits rightsIdentifier/rightsUri
+        patched_rights = [right if right.get("title") else {**right, "title": {"en": ""}} for right in rights]
+        result = super().get_rights({**obj, "metadata": {**obj["metadata"], "rights": patched_rights}})
         if not result:  # None or marshmallow.missing
             return result
-        # the first entries of result map 1:1 to metadata.rights
-        for entry, right in zip(cast("list[dict[str, Any]]", result), obj["metadata"].get("rights", []), strict=False):
-            if entry.get("rights") is None:
-                title = next(iter(right.get("title", {}).values()), None)
-                if title:
-                    entry["rights"] = title
-                else:
-                    entry.pop("rights", None)
-        return result
+        return [
+            {k: v for k, v in entry.items() if not (k == "rights" and v == "")}
+            for entry in cast("list[dict[str, Any]]", result)
+        ]
 
 
 class DataCite43JSONSerializer(MarshmallowSerializer):
