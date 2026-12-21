@@ -47,7 +47,7 @@ class RDMCompleteExportsPreset(Preset):
     ) -> Generator[Customization]:
         # Explicit extensions: the mimetype guess depends on the host's mime tables and maps +xml to .xsl
         yield AddMetadataExport(
-            code="jsonld",
+            code="json-ld",
             name=_("JSON-LD (schema.org)"),
             mimetype="application/ld+json",
             extension=".jsonld",
@@ -141,7 +141,7 @@ class RDMCompleteExportsPreset(Preset):
             serializer=BibtexSerializer(),
         )
         yield AddMetadataExport(
-            code="dcat",
+            code="dcat-ap",
             name=_("DCAT XML"),
             mimetype="application/dcat+xml",
             extension=".xml",
