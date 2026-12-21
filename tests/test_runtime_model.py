@@ -87,12 +87,12 @@ def test_record_root_labels_in_ui_model(
 @pytest.mark.parametrize(
     ("code", "extension"),
     [
-        ("jsonld", ".jsonld"),
+        ("json-ld", ".jsonld"),
         ("marcxml", ".xml"),
         ("datacite-xml", ".xml"),
         ("dublincore", ".xml"),
         ("bibtex", ".bib"),
-        ("dcat", ".xml"),
+        ("dcat-ap", ".xml"),
     ],
 )
 def test_complete_preset_export_extensions(app, model_c, code, extension):
